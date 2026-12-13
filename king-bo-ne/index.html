@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#5e1212">
+<title>King Bò Né · Menu</title>
+<meta name="claude:search" content="Interactive mobile menu for a Vietnamese sizzling-beef restaurant. Guests scroll dishes with photos, toggle between two beef origins, open a dish to see ingredients and estimated calories, and build a tray to show staff. Warm maroon and orange design with animated steam, like a digital QR table menu.">
+<meta name="description" content="Menu King Bò Né – bò né, beefsteak, phở, đồ uống. 39 Lâm Văn Bền, TP.HCM. Est. 2013.">
+<link rel="icon" href="img/logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Lobster&display=swap" rel="stylesheet">
+<style>
+:root{
+  --maroon:#5e1212; --maroon-2:#7a1b17; --ember:#e0772a; --ember-2:#f29a45;
+  --cream:#f8d6a6; --cream-2:#fdecd2; --paper:#fff7ec; --ink:#2b1410; --muted:#8a6a5a;
+  --ok:#2f9e5b; --radius:22px;
+  --shadow:0 10px 30px -12px rgba(94,18,18,.35);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Be Vietnam Pro",system-ui,sans-serif;color:var(--ink);background:var(--cream-2);overflow-x:hidden}
+img{max-width:100%;display:block}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+.wrap{max-width:560px;margin:0 auto;position:relative}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;min-height:88svh;background:radial-gradient(120% 80% at 50% 0%,#8d2420 0%,var(--maroon) 55%,#3d0b0b 100%);color:var(--cream-2);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:72px 24px 90px;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:auto -10% -1px -10%;height:80px;background:var(--cream-2);border-radius:50% 50% 0 0/100% 100% 0 0}
+.hero .frame{position:absolute;inset:18px;border:1.5px solid rgba(248,214,166,.35);border-radius:28px;pointer-events:none}
+.lang{position:absolute;top:26px;right:26px;z-index:3;display:flex;background:rgba(0,0,0,.25);border-radius:99px;padding:3px}
+.lang button{padding:6px 12px;border-radius:99px;font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--cream)}
+.lang button.on{background:var(--ember);color:#fff}
+.status{position:absolute;top:26px;left:26px;z-index:3;font-size:12px;font-weight:600;display:flex;align-items:center;gap:7px;background:rgba(0,0,0,.25);padding:7px 12px;border-radius:99px}
+.status i{width:8px;height:8px;border-radius:50%;background:#aaa;display:block}
+.status.open i{background:#4be08a;box-shadow:0 0 0 0 rgba(75,224,138,.7);animation:ping 1.8s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 9px rgba(75,224,138,0)}100%{box-shadow:0 0 0 0 rgba(75,224,138,0)}}
+.logo-wrap{position:relative;width:210px;height:210px;margin-bottom:6px}
+.logo-wrap .disc{position:absolute;inset:12px;border-radius:50%;background:radial-gradient(circle at 40% 35%,var(--ember-2),var(--ember) 60%,#b85514);box-shadow:0 20px 50px -10px rgba(0,0,0,.5);animation:pulse 4s ease-in-out infinite}
+.logo-wrap img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;animation:bob 3.2s ease-in-out infinite;transform-origin:50% 90%}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(2deg)}}
+@keyframes pulse{50%{transform:scale(1.04)}}
+.steam{position:absolute;left:50%;top:-6px;width:120px;height:80px;transform:translateX(-50%);pointer-events:none}
+.steam span{position:absolute;bottom:0;width:10px;height:44px;border-radius:50%;background:rgba(255,255,255,.55);filter:blur(7px);opacity:0;animation:steam 3s ease-in infinite}
+.steam span:nth-child(1){left:22%;animation-delay:.2s}.steam span:nth-child(2){left:48%;animation-delay:1.1s}.steam span:nth-child(3){left:72%;animation-delay:2s}
+@keyframes steam{0%{transform:translateY(10px) scaleX(1);opacity:0}25%{opacity:.75}100%{transform:translateY(-60px) scaleX(2.4);opacity:0}}
+.est{display:flex;justify-content:space-between;width:190px;font-size:13px;letter-spacing:.2em;color:var(--cream);opacity:.85}
+.brand{font-family:Lobster,cursive;font-size:clamp(44px,13vw,64px);line-height:1;margin:6px 0 2px;color:var(--ember-2);text-shadow:0 3px 0 #3d0b0b}
+.tag{font-size:15px;opacity:.9;max-width:300px;margin:8px auto 22px;line-height:1.5}
+.hero-cta{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;position:relative;z-index:2}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 20px;border-radius:99px;font-weight:700;font-size:15px;transition:transform .15s}
+.btn:active{transform:scale(.96)}
+.btn.primary{background:var(--ember);color:#fff;box-shadow:0 8px 20px -6px rgba(224,119,42,.8)}
+.btn.ghost{background:rgba(255,255,255,.1);color:var(--cream-2);border:1px solid rgba(248,214,166,.4)}
+.scroll-hint{position:absolute;bottom:92px;left:50%;transform:translateX(-50%);font-size:22px;animation:hint 1.6s infinite;opacity:.7;z-index:2}
+@keyframes hint{50%{transform:translate(-50%,8px)}}
+
+/* ---------- NAV ---------- */
+nav.cats{position:sticky;top:0;z-index:20;background:rgba(253,236,210,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(94,18,18,.08)}
+.cats .row{display:flex;gap:8px;overflow-x:auto;padding:12px 16px;scrollbar-width:none}
+.cats .row::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;padding:9px 15px;border-radius:99px;background:#fff;font-weight:600;font-size:14px;color:var(--maroon);box-shadow:0 2px 6px -3px rgba(94,18,18,.3);transition:background .25s,color .25s,transform .2s;white-space:nowrap}
+.chip.on{background:var(--maroon);color:var(--cream-2);transform:translateY(-1px)}
+
+/* ---------- SECTIONS ---------- */
+section{padding:26px 16px 10px;scroll-margin-top:64px}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:14px}
+.sec-title{font-family:Lobster,cursive;font-size:34px;color:var(--maroon);margin:0;position:relative;display:inline-block;padding:0 10px}
+.sec-title::before{content:"";position:absolute;left:-4px;right:-10px;bottom:4px;height:46%;background:var(--ember);opacity:.55;border-radius:30px 8px 30px 6px;z-index:-1;transform:skewX(-12deg)}
+.sec-sub{font-size:13px;color:var(--muted);margin:-6px 0 14px}
+
+/* reco carousel */
+.reco{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 16px 18px;margin:0 -16px;scrollbar-width:none}
+.reco::-webkit-scrollbar{display:none}
+.reco .rc{flex:0 0 78%;scroll-snap-align:center;background:linear-gradient(160deg,var(--ember-2),var(--ember));border-radius:26px;padding:16px;color:#fff;position:relative;overflow:hidden;box-shadow:var(--shadow);text-align:left}
+.reco .rc::before{content:"";position:absolute;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.12);right:-60px;top:-70px}
+.reco .rc img{height:170px;width:100%;object-fit:contain;filter:drop-shadow(0 14px 16px rgba(60,10,10,.45));transition:transform .5s}
+.reco .rc:active img{transform:scale(1.05) rotate(-3deg)}
+.reco .rc h3{margin:8px 0 2px;font-size:19px}
+.reco .rc .en{font-size:12px;opacity:.85}
+.reco .rc .pr{position:absolute;z-index:2;top:14px;left:14px;background:var(--maroon);padding:6px 11px;border-radius:99px;font-weight:800;font-size:14px}
+.reco .rc .kc{display:inline-flex;margin-top:8px;font-size:12px;font-weight:700;background:rgba(0,0,0,.18);padding:5px 10px;border-radius:99px;gap:5px}
+
+/* Mỹ / Úc toggle */
+.toggle{display:grid;grid-template-columns:1fr 1fr;background:#fff;border-radius:99px;padding:5px;position:relative;box-shadow:inset 0 0 0 1px rgba(94,18,18,.08);margin-bottom:10px}
+.toggle .knob{position:absolute;top:5px;bottom:5px;left:5px;width:calc(50% - 5px);border-radius:99px;background:var(--maroon);transition:transform .45s cubic-bezier(.6,-0.3,.3,1.4)}
+.toggle.uc .knob{transform:translateX(100%)}
+.toggle button{position:relative;z-index:1;padding:11px 6px;font-weight:700;font-size:15px;transition:color .3s;color:var(--maroon)}
+.toggle button.on{color:var(--cream-2)}
+.toggle small{display:block;font-weight:500;font-size:11px;opacity:.75}
+.plate-stage{position:relative;height:230px;margin:4px 0 6px;display:flex;align-items:center;justify-content:center}
+.plate-stage::before{content:"";position:absolute;width:86%;height:40px;bottom:8px;left:7%;background:radial-gradient(ellipse at center,rgba(94,18,18,.35),transparent 70%);filter:blur(4px)}
+.plate-stage img{position:absolute;max-height:220px;width:auto;max-width:96%;transition:opacity .45s,transform .6s cubic-bezier(.2,.8,.2,1.2)}
+.plate-stage img.out{opacity:0;transform:translateX(-40%) rotate(-12deg) scale(.8)}
+.plate-stage img.in-from{opacity:0;transform:translateX(40%) rotate(12deg) scale(.8)}
+.plate-stage .steam{top:10px;width:180px;height:120px}
+.plate-stage .steam span{background:rgba(255,255,255,.9)}
+.sizzle{position:absolute;right:10px;top:6px;background:var(--maroon);color:var(--cream-2);font-size:11px;font-weight:700;padding:6px 10px;border-radius:99px;animation:wiggle 2.4s infinite}
+@keyframes wiggle{0%,100%{transform:rotate(0)}10%{transform:rotate(-6deg)}20%{transform:rotate(6deg)}30%{transform:rotate(0)}}
+.beef-note{font-size:12.5px;color:var(--muted);text-align:center;margin:0 0 12px;line-height:1.5}
+
+/* item list */
+.list{display:flex;flex-direction:column;gap:10px}
+.item{display:flex;gap:12px;align-items:center;background:#fff;border-radius:18px;padding:10px 12px 10px 10px;box-shadow:0 4px 14px -10px rgba(94,18,18,.5);text-align:left;width:100%;transition:transform .15s}
+.item:active{transform:scale(.98)}
+.item .thumb{flex:0 0 74px;height:64px;display:flex;align-items:center;justify-content:center;position:relative}
+.item .thumb img{max-height:64px;max-width:74px;object-fit:contain;filter:drop-shadow(0 6px 6px rgba(60,10,10,.25))}
+.item .body{flex:1;min-width:0}
+.item .nm{font-weight:700;font-size:15.5px;line-height:1.25}
+.item .en{font-size:12px;color:var(--muted);margin-top:2px;line-height:1.3}
+.item .meta{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+.badge{font-size:11px;font-weight:700;padding:3px 8px;border-radius:99px;background:var(--cream-2);color:var(--maroon);white-space:nowrap}
+.badge.k{background:#fff1e4;color:#b85514}
+.item .pr{font-weight:800;color:var(--maroon);font-size:15px;white-space:nowrap;align-self:flex-start;margin-top:2px}
+.item .pr .n{display:inline-block}
+.ill{position:absolute;bottom:-4px;left:50%;transform:translateX(-50%);font-size:8.5px;font-weight:700;background:rgba(43,20,16,.65);color:#fff;padding:1px 5px;border-radius:6px;white-space:nowrap}
+
+/* grid cards */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:#fff;border-radius:22px;padding:12px 12px 14px;box-shadow:0 6px 18px -12px rgba(94,18,18,.55);text-align:left;position:relative;overflow:hidden;transition:transform .15s}
+.card:active{transform:scale(.97)}
+.card::before{content:"";position:absolute;inset:0 0 auto 0;height:86px;background:linear-gradient(180deg,var(--cream),transparent);opacity:.7}
+.card .ph{position:relative;height:118px;display:flex;align-items:center;justify-content:center}
+.card .ph img{max-height:118px;object-fit:contain;filter:drop-shadow(0 10px 10px rgba(60,10,10,.3));transition:transform .6s}
+.card.vis .ph img{animation:land .8s cubic-bezier(.2,.9,.3,1.3) both}
+@keyframes land{from{transform:translateY(-24px) rotate(-10deg) scale(.85);opacity:0}to{transform:none;opacity:1}}
+.card .nm{font-weight:700;font-size:14.5px;margin-top:8px;line-height:1.25;position:relative}
+.card .en{font-size:11.5px;color:var(--muted);margin-top:2px;line-height:1.3;min-height:30px}
+.card .row{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+.card .pr{font-weight:800;color:var(--maroon)}
+
+/* drinks */
+.subchips{display:flex;gap:6px;overflow-x:auto;margin:0 -16px 14px;padding:0 16px;scrollbar-width:none}
+.subchips::-webkit-scrollbar{display:none}
+.subchips button{flex:0 0 auto;font-size:12.5px;font-weight:600;padding:7px 12px;border-radius:99px;background:rgba(94,18,18,.07);color:var(--maroon);transition:all .2s}
+.subchips button.on{background:var(--ember);color:#fff}
+.glass{width:40px;height:54px;border-radius:4px 4px 12px 12px;position:relative;margin:auto;background:linear-gradient(180deg,rgba(255,255,255,.6) 0 18%,var(--c,#f2a03a) 18% 100%);box-shadow:inset 0 0 0 2px rgba(255,255,255,.7),0 6px 8px -4px rgba(60,10,10,.35);overflow:hidden}
+.glass::after{content:"";position:absolute;left:6px;top:24%;width:5px;height:60%;border-radius:3px;background:rgba(255,255,255,.45)}
+.glass i{position:absolute;width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.7);bottom:6px;left:50%;animation:bub 2.4s infinite}
+.glass i:nth-child(2){left:30%;animation-delay:.8s}.glass i:nth-child(3){left:70%;animation-delay:1.5s}
+@keyframes bub{from{transform:translateY(0);opacity:.9}to{transform:translateY(-38px);opacity:0}}
+.drink-star{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px}
+.drink-star button{background:#fff;border-radius:18px;padding:8px 4px 8px;text-align:center;box-shadow:0 4px 12px -9px rgba(94,18,18,.6)}
+.drink-star img{height:78px;margin:0 auto;object-fit:contain;filter:drop-shadow(0 6px 6px rgba(60,10,10,.25));transition:transform .3s}
+.drink-star button:active img{transform:translateY(-6px) rotate(-5deg)}
+.drink-star .nm{font-size:11px;font-weight:700;margin-top:4px;line-height:1.2}
+.drink-star .pr{font-size:11px;color:var(--maroon);font-weight:800}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .6s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.rv.vis{opacity:1;transform:none}
+
+/* footer */
+footer{margin-top:30px;background:var(--maroon);color:var(--cream-2);padding:40px 22px 120px;border-radius:34px 34px 0 0;text-align:center}
+footer h4{font-family:Lobster,cursive;font-size:30px;margin:0 0 6px;color:var(--ember-2)}
+footer p{margin:6px 0;font-size:14px;opacity:.92;line-height:1.55}
+footer a{color:var(--cream)}
+.links{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:18px 0}
+.links a{padding:10px 14px;border-radius:99px;background:rgba(255,255,255,.1);text-decoration:none;font-weight:600;font-size:13px}
+.fine{font-size:11.5px;opacity:.65;margin-top:22px;line-height:1.6}
+
+/* FABs */
+.fabs{transition:transform .35s cubic-bezier(.3,1.4,.5,1),opacity .3s;position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:40;display:flex;flex-direction:column;gap:10px;align-items:flex-end}
+.fabs.hide{transform:translateX(90px);opacity:0}
+.fab{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;box-shadow:0 10px 24px -8px rgba(60,10,10,.6);position:relative}
+.fab.dice{background:#fff}
+.fab.tray{background:var(--maroon);color:#fff}
+.fab .cnt{position:absolute;top:-4px;right:-4px;background:var(--ember);color:#fff;font-size:12px;font-weight:800;min-width:22px;height:22px;border-radius:11px;display:flex;align-items:center;justify-content:center;padding:0 5px;transform:scale(0);transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.fab .cnt.show{transform:scale(1)}
+.fab.bump{animation:bump .5s}
+@keyframes bump{30%{transform:scale(1.2)}60%{transform:scale(.92)}}
+.fab.dice.roll{animation:roll .8s}
+@keyframes roll{to{transform:rotate(720deg)}}
+.flyer{position:fixed;z-index:60;width:70px;height:70px;object-fit:contain;pointer-events:none;transition:all .75s cubic-bezier(.5,-0.3,.7,1)}
+
+/* SHEET */
+.scrim{position:fixed;inset:0;background:rgba(30,8,8,.5);opacity:0;pointer-events:none;transition:opacity .3s;z-index:50}
+.scrim.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:55;max-width:560px;margin:0 auto;background:var(--paper);border-radius:28px 28px 0 0;transform:translateY(105%);transition:transform .45s cubic-bezier(.2,.9,.25,1);max-height:92svh;overflow-y:auto;padding-bottom:calc(22px + env(safe-area-inset-bottom))}
+.sheet.on{transform:none}
+.grab{width:44px;height:5px;border-radius:3px;background:rgba(94,18,18,.2);margin:10px auto 0}
+.x{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;background:rgba(94,18,18,.08);font-size:18px;z-index:3}
+.d-hero{position:relative;height:250px;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 60%,var(--cream) 0,var(--paper) 70%)}
+.d-hero img{max-height:220px;max-width:88%;object-fit:contain;filter:drop-shadow(0 18px 18px rgba(60,10,10,.35));animation:pop .6s cubic-bezier(.2,.9,.3,1.35) both}
+@keyframes pop{from{transform:scale(.6) rotate(-14deg);opacity:0}}
+.d-hero .glass{transform:scale(2.4)}
+.d-body{padding:4px 20px 0}
+.d-body h2{margin:6px 0 2px;font-size:23px;line-height:1.2}
+.d-body .en{color:var(--muted);font-size:13.5px}
+.d-price{font-size:26px;font-weight:800;color:var(--maroon);margin:10px 0 4px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.stat{background:#fff;border-radius:16px;padding:12px 8px;text-align:center;box-shadow:0 4px 12px -10px rgba(94,18,18,.6)}
+.stat b{display:block;font-size:20px;color:var(--maroon)}
+.stat span{font-size:11.5px;color:var(--muted)}
+.ring{width:64px;height:64px;margin:0 auto 4px;position:relative}
+.ring svg{transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:14px}
+.ing-h{font-weight:800;font-size:15px;margin:18px 0 10px}
+.ing{display:flex;align-items:center;gap:10px;margin-bottom:9px;opacity:0;transform:translateX(-14px);animation:slide .45s forwards}
+@keyframes slide{to{opacity:1;transform:none}}
+.ing .e{width:34px;height:34px;border-radius:10px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;flex:0 0 34px;box-shadow:0 3px 8px -6px rgba(94,18,18,.6)}
+.ing .t{flex:1;min-width:0}
+.ing .t div{font-size:13.5px;font-weight:600;display:flex;justify-content:space-between;gap:6px}
+.ing .t div small{color:var(--muted);font-weight:500;white-space:nowrap}
+.bar{height:6px;border-radius:3px;background:rgba(94,18,18,.08);margin-top:5px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:3px;background:linear-gradient(90deg,var(--ember-2),var(--ember));transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.note{font-size:12px;color:var(--muted);background:rgba(224,119,42,.1);border-radius:12px;padding:10px 12px;margin-top:14px;line-height:1.5}
+.add{width:100%;margin-top:16px;padding:16px;border-radius:18px;background:var(--maroon);color:var(--cream-2);font-weight:800;font-size:16px;display:flex;justify-content:space-between;align-items:center}
+.add:active{transform:scale(.98)}
+
+/* tray */
+.t-body{padding:8px 20px 0}
+.t-body h2{font-family:Lobster,cursive;color:var(--maroon);font-size:30px;margin:12px 0 4px}
+.t-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px dashed rgba(94,18,18,.15)}
+.t-row .nm{flex:1;font-weight:600;font-size:14.5px}
+.t-row .nm small{display:block;color:var(--muted);font-weight:500;font-size:12px}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:30px;height:30px;border-radius:50%;background:#fff;box-shadow:0 2px 6px -3px rgba(94,18,18,.5);font-weight:800;color:var(--maroon)}
+.t-total{display:flex;justify-content:space-between;font-weight:800;font-size:18px;margin-top:14px;color:var(--maroon)}
+.empty{text-align:center;padding:30px 0;color:var(--muted)}
+.empty div{font-size:48px;animation:bob 3s infinite}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div class="frame"></div>
+  <div class="status" id="status"><i></i><span>…</span></div>
+  <div class="lang"><button data-l="vi" class="on">VI</button><button data-l="en">EN</button></div>
+  <div class="logo-wrap">
+    <div class="steam"><span></span><span></span><span></span></div>
+    <div class="disc"></div>
+    <img src="img/logo.webp" alt="King Bò Né logo">
+  </div>
+  <div class="est"><span>EST.</span><span>2013</span></div>
+  <h1 class="brand">King Bò Né</h1>
+  <p class="tag" data-vi="Bò né xèo xèo trên chảo gang, phở nóng hổi và đồ uống mát lạnh — mời bạn lướt menu 👇" data-en="Sizzling beef on cast-iron, steaming pho and icy drinks — scroll the menu 👇"></p>
+  <div class="hero-cta">
+    <a class="btn primary" href="#reco" data-vi="Xem món ngon" data-en="See favourites"></a>
+    <button class="btn ghost" id="heroDice" data-vi="🎲 Hôm nay ăn gì?" data-en="🎲 Surprise me"></button>
+  </div>
+  <div class="scroll-hint">⌄</div>
+</header>
+
+<nav class="cats"><div class="row" id="chips"></div></nav>
+
+<main id="main"></main>
+
+<footer>
+  <h4>King Bò Né</h4>
+  <p>📍 39 Lâm Văn Bền, P. Tân Thuận, TP.HCM</p>
+  <p data-vi="🕕 Mỗi ngày: 6:30 – 13:30 · 16:00 – 21:30" data-en="🕕 Daily: 6:30 – 13:30 · 16:00 – 21:30"></p>
+  <p>☎️ <a href="tel:02838728410">028 3872 8410</a></p>
+  <div class="links">
+    <a href="https://www.facebook.com/king.bo.ne" target="_blank" rel="noopener">Facebook</a>
+    <a href="https://www.google.com/maps/search/?api=1&query=King%20B%C3%B2%20N%C3%A9&query_place_id=ChIJPVhjaXkvdTERBRq5EGd_jug" target="_blank" rel="noopener" data-vi="🗺️ Chỉ đường" data-en="🗺️ Directions"></a>
+    <a href="https://search.google.com/local/writereview?placeid=ChIJPVhjaXkvdTERBRq5EGd_jug" target="_blank" rel="noopener" data-vi="⭐ Viết đánh giá" data-en="⭐ Write a review"></a>
+  </div>
+  <p class="fine" data-vi="Calories và định lượng là số ước tính để tham khảo, có thể chênh lệch theo từng phần ăn. Hình có nhãn “minh họa” dùng chung cho các món cùng loại." data-en="Calories and portion weights are estimates for reference only and vary by serving. Photos tagged “illustration” are shared across similar dishes."></p>
+</footer>
+</div>
+
+<div class="fabs">
+  <button class="fab dice" id="dice" aria-label="Random">🎲</button>
+  <button class="fab tray" id="trayBtn" aria-label="Tray">🍽️<span class="cnt" id="cnt">0</span></button>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<div class="sheet" id="sheet"><div class="grab"></div><button class="x" data-close>✕</button><div id="sheetIn"></div></div>
+
+<script>
+/* =====================================================================
+   DỮ LIỆU MENU — sửa giá / định lượng / calories ở đây.
+   Nguồn giá: "menu kbn jun26.pdf". Gram & kcal là ƯỚC TÍNH, cần quán xác nhận.
+   ===================================================================== */
+const ING = {
+  // key: [emoji, vi, en, gram-label, kcal, protein(g)]
+  beefMy:   ["🥩","Bò Mỹ","US beef","≈150g",330,38],
+  beefUc:   ["🥩","Bò Úc","Australian beef","≈120g",250,30],
+  sot:      ["🧅","Sốt bò, bơ & hành tây","Beef sauce, butter & onion","",110,1],
+  trung:    ["🍳","Trứng ốp la","Fried egg","1 quả",90,6],
+  khoai:    ["🍟","Khoai tây chiên","French fries","≈80g",240,3],
+  khoaiL:   ["🍟","Khoai tây chiên","French fries","≈150g",450,5],
+  pate:     ["🥫","Pa-tê","Pâté","≈30g",95,4],
+  xiumai:   ["🧆","Xíu mại","Vietnamese meatball","1 viên",90,6],
+  xiumai4:  ["🧆","Xíu mại sốt cà","Meatballs in tomato sauce","≈4 viên",320,22],
+  xucxich:  ["🌭","Xúc xích","Sausage","1 cây",110,5],
+  phomai:   ["🧀","Phô mai miếng","Cheese slice","1 miếng",50,3],
+  phomaiSoi:["🧀","Phô mai sợi (mozzarella)","Shredded mozzarella","≈40g",130,9],
+  lucLac:   ["🥩","Bò lúc lắc","Sautéed diced beef","≈120g",260,30],
+  boXao:    ["🥩","Bò xào","Stir-fried beef","≈100g",200,24],
+  boBam:    ["🍅","Sốt bò bằm","Bolognese beef sauce","≈100g bò",260,22],
+  rau:      ["🫑","Ớt chuông, hành tây, cà chua","Bell pepper, onion, tomato","",40,1],
+  sotLL:    ["🧂","Sốt lúc lắc","Luc lac sauce","",80,1],
+  nui:      ["🌀","Nui xào","Stir-fried macaroni","≈180g",330,10],
+  miY:      ["🍝","Mì Ý","Spaghetti","≈180g",290,10],
+  mi:       ["🍜","Mì xào","Fried noodles","1 vắt",350,7],
+  com:      ["🍚","Cơm trắng","Steamed rice","≈200g",260,5],
+  banhMi:   ["🥖","Bánh mì","Baguette","1 ổ",250,8],
+  banhPho:  ["🍜","Bánh phở","Rice noodles","≈200g",220,4],
+  banhPhoS: ["🍜","Bánh phở","Rice noodles","≈130g",145,3],
+  nuoc:     ["🥣","Nước dùng hầm xương","Bone broth","",60,4],
+  tai:      ["🥩","Bò tái","Rare eye-round beef","≈80g",140,20],
+  taiS:     ["🥩","Bò tái","Rare eye-round beef","≈50g",90,13],
+  taiL:     ["🥩","Bò tái (phần đặc biệt)","Rare beef – special","≈130g",230,32],
+  vien:     ["⚪","Bò viên","Beef balls","≈4 viên",160,12],
+  vienS:    ["⚪","Bò viên","Beef balls","≈2 viên",80,6],
+  rauPho:   ["🌿","Hành, ngò, giá, rau thơm","Scallion, herbs, sprouts","",15,1],
+  tuy:      ["🦴","Tủy bò","Beef bone marrow","≈30g",230,2],
+  trungSoup:["🥚","Trứng gà","Egg","1 quả",70,6],
+};
+const MY_UC = [
+  // id, vi, en, components (thêm vào bò + sốt), giá Mỹ, giá Úc, ảnh Mỹ, ảnh Úc (null = minh họa)
+  ["khong","Không","Plain",[],85,75],
+  ["khoai","Khoai","with fries",["khoai"],95,85],
+  ["pate","Pa-tê","with pâté",["pate"],95,85,null,"bu_pate"],
+  ["trung","Trứng","with fried egg",["trung"],95,85,"bm_trung",null],
+  ["thapcam","Thập cẩm","Combo: egg, fries, meatball, pâté",["trung","khoai","xiumai","pate"],109,99,"bm_thapcam","bu_thapcam"],
+  ["phomai","Phô mai","with cheese",["phomai"],95,85],
+  ["phomaisoi","Phô mai sợi","with shredded cheese",["phomaiSoi"],109,99],
+  ["xucxich","Xúc xích","with sausage",["xucxich"],95,85],
+  ["xiumai","Xíu mại","with Vietnamese meatball",["xiumai"],95,85],
+  ["dacbiet","Đặc biệt","Special: egg, fries, meatball, pâté, cheese, sausage",["trung","khoai","xiumai","pate","phomai","xucxich"],119,109,"bm_dacbiet","bu_dacbiet"],
+];
+const DISHES = {
+  khac:[
+    ["Lúc lắc khoai tây","Fries with sautéed diced beef",95,["lucLac","khoaiL","rau","sotLL"],"luclac_khoai"],
+    ["Lúc lắc bánh mì","Banh mi with sautéed diced beef",95,["lucLac","banhMi","rau","sotLL"],"luclac_khoai",1],
+    ["Cơm bò lúc lắc","Sautéed diced beef with rice",95,["lucLac","com","rau","sotLL"],"com_luclac"],
+    ["Nui xào lúc lắc","Stir-fried macaroni with diced beef",95,["lucLac","nui","rau","sotLL"],"nui_luclac"],
+    ["Nui xào bò","Stir-fried macaroni with beef",85,["boXao","nui","rau"],"nui_luclac2",1],
+    ["Mì Ý xào lúc lắc","Spaghetti with sautéed diced beef",95,["lucLac","miY","rau","sotLL"],"miy_luclac"],
+    ["Mì Ý xào bò","Stir-fried spaghetti with beef",85,["boXao","miY","rau"],"miy_bo"],
+    ["Spaghetti sốt bò bằm","Spaghetti Bolognese",89,["boBam","miY"],"spaghetti"],
+    ["Mì xào lúc lắc","Fried noodles with diced beef",95,["lucLac","mi","rau","sotLL"],"mixao_luclac"],
+    ["Mì xào bò","Fried noodles with beef",85,["boXao","mi","rau"],"mixao_bo"],
+    ["Bánh mì xíu mại","Banh mi with meatballs",75,["xiumai4","banhMi"],"banhmi_xiumai"],
+  ],
+  pho:[
+    ["Phở tái","Pho with rare eye-round beef",75,["banhPho","nuoc","tai","rauPho"],"pho_tai"],
+    ["Phở bò viên","Pho with beef balls",75,["banhPho","nuoc","vien","rauPho"],"pho_vien"],
+    ["Phở tái viên","Pho with rare beef & beef balls",79,["banhPho","nuoc","taiS","vienS","rauPho"],"pho_taivien"],
+    ["Phở tái đặc biệt","Pho with rare beef – special",99,["banhPho","nuoc","taiL","rauPho"],"pho_dacbiet"],
+    ["Phở nhỏ","Small-sized pho",69,["banhPhoS","nuoc","taiS","rauPho"],"pho_tai",1],
+    ["Phở không em bé","Baby-sized plain pho",30,["banhPhoS","nuoc","rauPho"],"pho_tai",1],
+    ["Bánh phở thêm","Extra pho noodles",7,["banhPhoS"],null],
+  ],
+  soup:[
+    ["Chén soup tủy trứng","Bone marrow soup with egg",49,["nuoc","tuy","trungSoup"],"soup_tuy_trung"],
+    ["Chén soup tủy","Bone marrow soup",39,["nuoc","tuy"],"soup_lid"],
+    ["Chén soup trứng","Egg soup",30,["nuoc","trungSoup"],"soup_lid",1],
+    ["Chén soup phở","Pho broth",20,["nuoc"],"soup_lid",1],
+  ]
+};
+// Đồ uống: [vi, en, giá(k), kcal ước tính, nhóm, màu ly, ảnh]
+const DRINKS = [
+ ["Pepsi / Sting / 7Up / Coca / Sá xị","Canned soft drinks",22,150,"ngot","#7a2b1a"],
+ ["Nước nho / dâu lon Mỹ","Welch's grape / strawberry soda",47,170,"ngot","#6b2a66"],
+ ["Coca-Cola Nhật","Japanese Coca-Cola",47,120,"ngot","#4a1a10"],
+ ["Trái cây chai có gas","Bundaberg sparkling fruit drink",62,150,"ngot","#e8a33b"],
+ ["Soda chanh đường","Soda with lime & sugar",35,120,"ngot","#d9e88a"],
+ ["Nước suối Aquafina","Aquafina water",15,0,"ngot","#cfe9f7"],
+ ["Cam vắt","Fresh orange juice",42,130,"traicay","#f39a1e","d_cam_vat"],
+ ["Cam vắt không đá","Orange juice, no ice",47,160,"traicay","#f39a1e"],
+ ["Cam sữa đá","Orange juice with milk",45,220,"traicay","#f7c27a"],
+ ["Dừa tươi","Fresh coconut",28,60,"traicay","#f4f1e1"],
+ ["Đá chanh / Chanh nóng","Lemonade (iced / hot)",32,100,"traicay","#eef0a0"],
+ ["Chanh dây","Passion fruit juice",32,120,"traicay","#f0b43c"],
+ ["Đá tắc","Iced kumquat juice",29,100,"traicay","#efe4a0","d_da_tac"],
+ ["Trà đá / Trà nóng","Iced / hot tea",5,0,"tra","#c98a3a"],
+ ["Trà đá đường","Iced tea with sugar",29,90,"tra","#c27a2a"],
+ ["Trà ô-long chanh chai","Oolong tea plus (bottle)",22,110,"tra","#d5a54a"],
+ ["Cafe đá","Iced coffee",25,40,"tra","#3a1f14"],
+ ["Cafe sữa đá","Iced milk coffee",29,150,"tra","#8a5a3a"],
+ ["Bạc sỉu đá","Iced white coffee",30,180,"tra","#c9a27e"],
+ ["Yaourt hủ","Yogurt",19,100,"yaourt","#fbf5ea"],
+ ["Yaourt đá","Iced yogurt",29,130,"yaourt","#fbf5ea"],
+ ["Đậu nành nấu","Soy milk",15,120,"yaourt","#f1e2bf"],
+ ["Heineken nhỏ","Heineken (small)",32,100,"bia","#e9c246"],
+ ["Bia Tiger","Tiger beer",28,140,"bia","#e3b23a"],
+ ["Sữa chua dâu","Strawberry yogurt smoothie",49,260,"suachua","#f3b6c6","d_suachua_dau"],
+ ["Sữa chua đào","Peach yogurt smoothie",49,260,"suachua","#f8d4a6","d_suachua_dao"],
+ ["Sữa chua việt quất","Blueberry yogurt smoothie",49,260,"suachua","#9c8ad0"],
+ ["Sữa chua phúc bồn tử","Raspberry yogurt smoothie",49,260,"suachua","#e7759a"],
+ ["Tắc đá xay","Kumquat slush",39,150,"daxay","#e9e08a"],
+ ["Tắc đá xay hạt chia","Kumquat slush with chia seeds",45,190,"daxay","#e9e08a"],
+ ["Chanh đá xay","Lemon slush",39,150,"daxay","#eef2b0"],
+ ["Tắc xí muội xay","Kumquat & salted plum slush",45,170,"daxay","#e0574b","d_tac_ximuoi"],
+ ["Đá hạt chia","Chia seeds with ice",37,120,"daxay","#e6e1d0"],
+ ["Soda cherry & dâu","Cherry & strawberry soda",42,160,"soda","#c0283c","d_soda_cherry"],
+ ["Soda ổi & dâu","Guava & strawberry soda",42,160,"soda","#ef6f7a"],
+ ["Soda xoài","Mango soda",42,170,"soda","#f6b331"],
+ ["Lipton cherry & dâu","Lipton cherry & strawberry",35,130,"lipton","#c4462c"],
+ ["Lipton ổi & dâu","Lipton guava & strawberry",35,130,"lipton","#d9573c"],
+ ["Lipton xoài","Lipton mango",35,140,"lipton","#e8952c"],
+ ["Lipton vải","Lipton lychee",35,120,"lipton","#d98a3c"],
+ ["Lipton đào","Lipton peach",35,120,"lipton","#d1702a","d_lipton_dao"],
+ ["Lipton chanh","Lipton lemon",35,100,"lipton","#d79a3a"],
+ ["Lipton tắc","Lipton kumquat",35,100,"lipton","#d79a3a"],
+ ["Lipton sữa","Lipton milk tea",39,170,"lipton","#c99a6e"],
+ ["Cam mật ong hạt chia","Orange, honey & chia seeds",52,220,"khac","#f29a1e","d_cam_matong"],
+ ["Chanh tươi xí muội","Fresh lemon & salted plum",37,110,"khac","#f0dc7a"],
+ ["Chanh tươi xí muội hạt chia","Fresh lemon, salted plum & chia",45,150,"khac","#f0dc7a"],
+];
+const DGROUPS = [["all","Tất cả","All"],["ngot","Nước ngọt","Soft drinks"],["traicay","Trái cây","Juices"],["suachua","Sữa chua xay","Yogurt smoothies"],["daxay","Đá xay","Slushes"],["soda","Soda","Soda"],["lipton","Lipton","Lipton"],["tra","Trà / Cà phê","Tea / Coffee"],["yaourt","Yaourt / Đậu nành","Yogurt / Soy"],["bia","Bia","Beer"],["khac","Món khác","Others"]];
+const RECO = ["dacbiet_my","Phở tái viên","Chén soup tủy trứng","Lúc lắc bánh mì","Lúc lắc khoai tây"];
+
+/* ===================== ENGINE ===================== */
+let L = "vi";
+const T = (vi,en)=> L==="vi"?vi:en;
+const fmt = k => (k*1000).toLocaleString("vi-VN")+"đ";
+const sum = (keys,idx)=>keys.reduce((s,k)=>s+ING[k][idx],0);
+const ITEMS = {};  // id -> item
+function reg(it){ITEMS[it.id]=it;return it}
+
+MY_UC.forEach(([id,vi,en,add,pM,pU,imM,imU])=>{
+  reg({id:id+"_my",vi:(id==="khong"?"Beefsteak không":"Beefsteak "+vi.toLowerCase()).replace("pa-tê","pa-tê"),en:"Beefsteak "+(en==="Plain"?"":en),price:pM,ing:["beefMy","sot",...add],img:imM||"bm_trung",ill:!imM,hot:1,cat:"my"});
+  reg({id:id+"_uc",vi:"Bò né "+vi.toLowerCase(),en:"Beef dish "+(en==="Plain"?"":en),price:pU,ing:["beefUc","sot",...add],img:imU||"bu_dacbiet",ill:!imU,hot:1,cat:"uc"});
+});
+for(const cat of ["khac","pho","soup"]) DISHES[cat].forEach((d,i)=>reg({id:cat+i,vi:d[0],en:d[1],price:d[2],ing:d[3],img:d[4],ill:!!d[5],hot:1,cat}));
+DRINKS.forEach((d,i)=>reg({id:"dr"+i,vi:d[0],en:d[1],price:d[2],kcal:d[3],grp:d[4],color:d[5],img:d[6]||null,drink:1,cat:"drink"}));
+const kcalOf = it => it.drink?it.kcal:sum(it.ing,4);
+const protOf = it => it.drink?null:sum(it.ing,5);
+const findByName = n => ITEMS[n] || Object.values(ITEMS).find(i=>i.vi===n);
+
+const SECTIONS = [
+  ["reco","⭐ Gợi ý","⭐ Picks"],["bo","🥩 Bò Mỹ / Úc","🥩 Beef"],["khac","🍝 Món khác","🍝 Mains"],["pho","🍜 Phở & Soup","🍜 Pho & Soup"],["drink","🥤 Đồ uống","🥤 Drinks"]
+];
+
+function imgTag(it,cls=""){
+  if(it.img) return `<img loading="lazy" src="img/${it.img}.webp" alt="${it.vi}" class="${cls}">`;
+  if(it.drink) return `<div class="glass" style="--c:${it.color}"><i></i><i></i><i></i></div>`;
+  return `<div style="font-size:40px">🍜</div>`;
+}
+const illTag = it => it.ill?`<span class="ill">${T("minh họa","illustration")}</span>`:"";
+
+let mode = "my";
+function render(){
+  document.querySelectorAll("[data-vi]").forEach(el=>el.textContent=el.dataset[L]);
+  document.documentElement.lang=L;
+  // chips
+  chips.innerHTML = SECTIONS.map(s=>`<button class="chip" data-go="${s[0]}">${T(s[1],s[2])}</button>`).join("");
+  const m = [];
+  // reco
+  m.push(`<section id="reco"><div class="sec-head"><h2 class="sec-title">${T("Gợi ý món ăn","Our picks")}</h2></div>
+    <p class="sec-sub">${T("Khách quen hay gọi — vuốt ngang để xem","Regulars' favourites — swipe")}</p>
+    <div class="reco">${RECO.map(n=>{const it=findByName(n);return `<button class="rc" data-id="${it.id}">
+      <span class="pr">${fmt(it.price)}</span>${imgTag(it)}<h3>${T(it.vi,it.en)}</h3><div class="en">${T(it.en,"")}</div>
+      <span class="kc">🔥 ≈${kcalOf(it)} kcal · 💪 ${protOf(it)}g protein</span></button>`}).join("")}</div></section>`);
+  // beef
+  m.push(`<section id="bo"><div class="sec-head"><h2 class="sec-title">${T("Bò né & Beefsteak","Sizzling beef")}</h2></div>
+    <div class="toggle ${mode==="uc"?"uc":""}" id="tog"><div class="knob"></div>
+      <button data-m="my" class="${mode==="my"?"on":""}">🇺🇸 ${T("Bò Mỹ","US beef")}<small>Beefsteak · ${T("bò ≈150g","≈150g beef")}</small></button>
+      <button data-m="uc" class="${mode==="uc"?"on":""}">🇦🇺 ${T("Bò Úc","Aussie beef")}<small>${T("Bò né · bò ≈120g","Bò né · ≈120g beef")}</small></button></div>
+    <div class="plate-stage" id="stage"><div class="steam"><span></span><span></span><span></span></div>
+      <img src="img/${mode==="my"?"bm_dacbiet":"bu_dacbiet"}.webp" alt=""><span class="sizzle">${T("xèo xèo 🔥","sizzling 🔥")}</span></div>
+    <p class="beef-note">${T("Dọn trên chảo gang nóng — chọn topping bên dưới, chạm để xem thành phần & calories.","Served on a hot cast-iron plate — tap a dish for ingredients & calories.")}</p>
+    <div class="list" id="beefList">${beefList()}</div></section>`);
+  // khac
+  m.push(`<section id="khac"><div class="sec-head"><h2 class="sec-title">${T("Món khác","More mains")}</h2></div>
+    <div class="grid">${DISHES.khac.map((_,i)=>card(ITEMS["khac"+i])).join("")}</div></section>`);
+  // pho + soup
+  m.push(`<section id="pho"><div class="sec-head"><h2 class="sec-title">${T("Phở","Pho")}</h2></div>
+    <div class="grid">${DISHES.pho.map((_,i)=>card(ITEMS["pho"+i])).join("")}</div>
+    <div class="sec-head" style="margin-top:22px"><h2 class="sec-title">Soup</h2></div>
+    <div class="list">${DISHES.soup.map((_,i)=>row(ITEMS["soup"+i])).join("")}</div></section>`);
+  // drinks
+  const stars = Object.values(ITEMS).filter(i=>i.drink&&i.img);
+  m.push(`<section id="drink"><div class="sec-head"><h2 class="sec-title">${T("Đồ uống","Drinks")}</h2></div>
+    <div class="drink-star">${stars.map(it=>`<button data-id="${it.id}">${imgTag(it)}<div class="nm">${T(it.vi,it.en)}</div><div class="pr">${fmt(it.price)}</div></button>`).join("")}</div>
+    <div class="subchips" id="dchips">${DGROUPS.map(g=>`<button data-g="${g[0]}" class="${g[0]==="all"?"on":""}">${T(g[1],g[2])}</button>`).join("")}</div>
+    <div class="list" id="dlist">${drinkList("all")}</div></section>`);
+  main.innerHTML = m.join("");
+  observe();
+}
+function row(it,prKey){return `<button class="item rv" data-id="${it.id}"><div class="thumb">${imgTag(it)}${illTag(it)}</div>
+  <div class="body"><div class="nm">${T(it.vi,it.en)}</div><div class="en">${T(it.en,"")}</div>
+  <div class="meta"><span class="badge k">🔥 ≈${kcalOf(it)} kcal</span>${it.drink?"":`<span class="badge">💪 ${protOf(it)}g</span>`}</div></div>
+  <div class="pr"><span class="n" data-p="${it.price}">${fmt(it.price)}</span></div></button>`}
+function card(it){return `<button class="card rv" data-id="${it.id}"><div class="ph">${imgTag(it)}${illTag(it)}</div>
+  <div class="nm">${T(it.vi,it.en)}</div><div class="en">${T(it.en,"")}</div>
+  <div class="row"><span class="pr">${fmt(it.price)}</span><span class="badge k">≈${kcalOf(it)} kcal</span></div></button>`}
+function beefList(){return MY_UC.map(r=>row(ITEMS[r[0]+"_"+mode])).join("")}
+function drinkList(g){return Object.values(ITEMS).filter(i=>i.drink&&(g==="all"||i.grp===g)).map(i=>row(i)).join("")}
+
+/* count-up price animation when toggling Mỹ/Úc */
+function animatePrices(){
+  document.querySelectorAll("#beefList .item").forEach((el,i)=>{
+    const it=ITEMS[el.dataset.id]; const other=ITEMS[it.id.slice(0,-2)+(mode==="my"?"uc":"my")];
+    const n=el.querySelector(".n"); const a=other.price,b=it.price,t0=performance.now();
+    (function step(t){const p=Math.min(1,(t-t0)/500);n.textContent=fmt(Math.round(a+(b-a)*p));if(p<1)requestAnimationFrame(step)})(t0);
+    el.classList.remove("vis");setTimeout(()=>el.classList.add("vis"),40*i);
+  });
+}
+function setMode(m){
+  if(m===mode)return; mode=m;
+  const tog=document.getElementById("tog");tog.classList.toggle("uc",m==="uc");
+  tog.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.m===m));
+  const stage=document.getElementById("stage"),old=stage.querySelector("img");
+  const nu=new Image();nu.src=`img/${m==="my"?"bm_dacbiet":"bu_dacbiet"}.webp`;nu.className="in-from";
+  stage.insertBefore(nu,stage.querySelector(".sizzle"));old.classList.add("out");
+  requestAnimationFrame(()=>requestAnimationFrame(()=>nu.classList.remove("in-from")));
+  setTimeout(()=>old.remove(),600);
+  document.getElementById("beefList").innerHTML=beefList();animatePrices();
+}
+
+/* reveal + scroll-spy */
+let io,spy;
+function observe(){
+  io?.disconnect();spy?.disconnect();
+  io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("vis");io.unobserve(e.target)}}),{threshold:.12});
+  document.querySelectorAll(".rv").forEach(el=>io.observe(el));
+  spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){
+    chips.querySelectorAll(".chip").forEach(c=>{const on=c.dataset.go===e.target.id;c.classList.toggle("on",on);if(on)c.scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"})})}}),{rootMargin:"-45% 0px -50% 0px"});
+  document.querySelectorAll("main section").forEach(s=>spy.observe(s));
+}
+
+/* detail sheet */
+function openSheet(html){sheetIn.innerHTML=html;sheet.scrollTop=0;sheet.classList.add("on");scrim.classList.add("on");document.body.style.overflow="hidden"}
+function closeSheet(){sheet.classList.remove("on");scrim.classList.remove("on");document.body.style.overflow=""}
+function detail(id){
+  const it=ITEMS[id],k=kcalOf(it),p=protOf(it);
+  const pct=Math.min(1,k/1000), C=2*Math.PI*26;
+  const ingHtml = it.drink?"":it.ing.map((key,i)=>{const g=ING[key];return `<div class="ing" style="animation-delay:${.08*i+.15}s">
+     <div class="e">${g[0]}</div><div class="t"><div><span>${T(g[1],g[2])}</span><small>${g[3]?g[3]+" · ":""}${g[4]} kcal</small></div>
+     <div class="bar"><i data-w="${Math.round(g[4]/k*100)}"></i></div></div></div>`}).join("");
+  openSheet(`<div class="d-hero">${it.hot&&it.img?`<div class="steam" style="top:20px;width:200px;height:120px"><span></span><span></span><span></span></div>`:""}${imgTag(it)}</div>
+   <div class="d-body"><h2>${T(it.vi,it.en)}</h2><div class="en">${T(it.en,it.vi)}</div>
+   ${it.ill?`<div class="badge" style="display:inline-block;margin-top:8px">📷 ${T("Hình minh họa – món thật có thể khác","Illustrative photo")}</div>`:""}
+   <div class="d-price">${fmt(it.price)}</div>
+   <div class="stats">
+     <div class="stat"><div class="ring"><svg width="64" height="64"><circle cx="32" cy="32" r="26" fill="none" stroke="rgba(94,18,18,.1)" stroke-width="7"/><circle id="arc" cx="32" cy="32" r="26" fill="none" stroke="#e0772a" stroke-width="7" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C}"/></svg><b id="kc">0</b></div><span>kcal ${T("(ước tính)","(est.)")}</span></div>
+     <div class="stat"><b>${p==null?"—":p+"g"}</b><span>protein</span></div>
+     <div class="stat"><b>${Math.round(k/20)}%</b><span>${T("nhu cầu/ngày*","of daily*")}</span></div>
+   </div>
+   ${it.drink?"":`<div class="ing-h">${T("Có gì trong món này?","What's inside?")}</div>${ingHtml}`}
+   <div class="note">${T("* Số liệu ước tính dựa trên định lượng tham khảo, so với mức 2.000 kcal/ngày. ","* Estimates based on typical portions vs a 2,000 kcal/day diet. ")}${it.cat==="my"||it.cat==="uc"?T("Chưa tính bánh mì ăn kèm (nếu dùng, cộng thêm ≈250 kcal).","Bread on the side not included (≈250 kcal)."):""}</div>
+   <button class="add" data-add="${it.id}"><span>＋ ${T("Thêm vào mâm","Add to my tray")}</span><span>${fmt(it.price)}</span></button></div>`);
+  setTimeout(()=>{const arc=document.getElementById("arc");if(arc)arc.style.cssText=`transition:stroke-dashoffset 1s cubic-bezier(.2,.8,.2,1);stroke-dashoffset:${C*(1-pct)}`;
+    const el=document.getElementById("kc"),t0=performance.now();(function s(t){const q=Math.min(1,(t-t0)/900);el.textContent=Math.round(k*q);if(q<1)requestAnimationFrame(s)})(t0);
+    sheetIn.querySelectorAll(".bar i").forEach(b=>b.style.width=b.dataset.w+"%")},250);
+}
+
+/* tray */
+const tray = new Map();
+function trayCount(){return [...tray.values()].reduce((a,b)=>a+b,0)}
+function updateFab(){const n=trayCount();cnt.textContent=n;cnt.classList.toggle("show",n>0);trayBtn.classList.remove("bump");void trayBtn.offsetWidth;trayBtn.classList.add("bump")}
+function addToTray(id,fromEl){
+  tray.set(id,(tray.get(id)||0)+1);
+  const it=ITEMS[id];
+  if(fromEl&&it.img){const r=fromEl.getBoundingClientRect(),f=document.createElement("img");f.src=`img/${it.img}.webp`;f.className="flyer";
+    f.style.left=r.left+r.width/2-35+"px";f.style.top=r.top+r.height/2-35+"px";document.body.appendChild(f);
+    const tr=trayBtn.getBoundingClientRect();requestAnimationFrame(()=>{f.style.left=tr.left-7+"px";f.style.top=tr.top-7+"px";f.style.transform="scale(.3) rotate(360deg)";f.style.opacity=".4"});
+    setTimeout(()=>{f.remove();updateFab()},760)}else updateFab();
+}
+function trayView(){
+  if(!tray.size) return openSheet(`<div class="t-body"><h2>${T("Mâm của bạn","Your tray")}</h2><div class="empty"><div>🍽️</div>${T("Mâm đang trống — chạm vào món để thêm nhé!","Empty — tap a dish to add it!")}</div></div>`);
+  let tp=0,tk=0;
+  const rows=[...tray].map(([id,q])=>{const it=ITEMS[id];tp+=it.price*q;tk+=kcalOf(it)*q;
+    return `<div class="t-row"><div class="nm">${T(it.vi,it.en)}<small>${fmt(it.price)} · ≈${kcalOf(it)} kcal</small></div>
+    <div class="qty"><button data-q="-1" data-id="${id}">−</button><b>${q}</b><button data-q="1" data-id="${id}">＋</button></div></div>`}).join("");
+  openSheet(`<div class="t-body"><h2>${T("Mâm của bạn","Your tray")}</h2><p class="sec-sub" style="margin:0 0 6px">${T("Chọn xong, đưa màn hình này cho nhân viên để gọi món 🙌","Show this screen to our staff to order 🙌")}</p>
+    ${rows}<div class="t-total"><span>${T("Tạm tính","Subtotal")}</span><span>${fmt(tp)}</span></div>
+    <div class="note">🔥 ${T("Tổng năng lượng ước tính","Estimated total energy")}: ≈${tk.toLocaleString("vi-VN")} kcal</div></div>`);
+}
+
+/* random dish */
+function surprise(){
+  dice.classList.remove("roll");void dice.offsetWidth;dice.classList.add("roll");
+  const pool=Object.values(ITEMS).filter(i=>!i.drink&&i.img&&i.price>30);
+  setTimeout(()=>detail(pool[Math.floor(Math.random()*pool.length)].id),650);
+}
+
+/* open/closed status (giờ VN) */
+function status(){
+  const now=new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Ho_Chi_Minh"}));const m=now.getHours()*60+now.getMinutes();
+  const open=(m>=390&&m<810)||(m>=960&&m<1290);
+  const st=document.getElementById("status");st.classList.toggle("open",open);
+  st.querySelector("span").textContent=open?T("Đang mở cửa","Open now"):(m<390||m>=1290?T("Mở lúc 6:30","Opens 6:30"):T("Mở lại lúc 16:00","Reopens 16:00"));
+}
+
+/* events */
+document.addEventListener("click",e=>{
+  const t=e.target.closest("button,a");if(!t)return;
+  if(t.dataset.l){L=t.dataset.l;document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("on",b===t));render();status();return}
+  if(t.dataset.go){document.getElementById(t.dataset.go).scrollIntoView({behavior:"smooth"});return}
+  if(t.dataset.m){setMode(t.dataset.m);return}
+  if(t.dataset.g){document.querySelectorAll("#dchips button").forEach(b=>b.classList.toggle("on",b===t));const dl=document.getElementById("dlist");dl.innerHTML=drinkList(t.dataset.g);dl.querySelectorAll(".rv").forEach((el,i)=>setTimeout(()=>el.classList.add("vis"),30*i));return}
+  if(t.dataset.add){const img=sheetIn.querySelector(".d-hero img");addToTray(t.dataset.add,img);t.querySelector("span").textContent="✓ "+T("Đã thêm","Added");setTimeout(closeSheet,500);return}
+  if(t.dataset.q){const id=t.dataset.id,q=(tray.get(id)||0)+(+t.dataset.q);q>0?tray.set(id,q):tray.delete(id);updateFab();trayView();return}
+  if(t.hasAttribute("data-close")){closeSheet();return}
+  if(t.id==="trayBtn"){trayView();return}
+  if(t.id==="dice"||t.id==="heroDice"){surprise();return}
+  if(t.dataset.id){detail(t.dataset.id)}
+});
+scrim.addEventListener("click",closeSheet);
+// swipe down to close
+let y0=null;sheet.addEventListener("touchstart",e=>{y0=sheet.scrollTop<=0?e.touches[0].clientY:null},{passive:true});
+sheet.addEventListener("touchend",e=>{if(y0!=null&&e.changedTouches[0].clientY-y0>90)closeSheet();y0=null});
+
+let lastY=0;addEventListener("scroll",()=>{const y=scrollY;document.querySelector(".fabs").classList.toggle("hide",y>lastY+4&&y>300);if(Math.abs(y-lastY)>4)lastY=y},{passive:true});
+render();status();setInterval(status,60000);
+</script>
+</body>
+</html>
